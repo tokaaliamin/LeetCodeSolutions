@@ -1,0 +1,56 @@
+class Solution {
+    fun merge(nums1: IntArray, m: Int, nums2: IntArray, n: Int) {
+        var ptr1 = 0
+        var ptr2 = 0
+        var tempLastIndex = 0
+        val temp = IntArray(nums1.size)
+
+        while (true) {
+            when {
+                ptr2 == n && ptr1 == m -> {
+                    break
+                }
+
+                ptr1 == m -> {
+                    temp[tempLastIndex] = nums2[ptr2]
+                    tempLastIndex++
+                    ptr2++
+                }
+
+                ptr2 == n -> {
+                    temp[tempLastIndex] = nums1[ptr1]
+                    tempLastIndex++
+                    ptr1++
+                }
+
+                nums1[ptr1] < nums2[ptr2] -> {
+                    temp[tempLastIndex] = nums1[ptr1]
+                    tempLastIndex++
+                    ptr1++
+                }
+
+                nums1[ptr1] == nums2[ptr2] -> {
+                    temp[tempLastIndex] = nums1[ptr1]
+                    tempLastIndex++
+                    ptr1++
+
+                    temp[tempLastIndex] = nums2[ptr2]
+                    tempLastIndex++
+                    ptr2++
+                }
+
+                nums1[ptr1] > nums2[ptr2] -> {
+                    temp[tempLastIndex] = nums2[ptr2]
+                    tempLastIndex++
+                    ptr2++
+                }
+
+                else -> break
+            }
+        }
+
+        temp.forEachIndexed { index, value ->
+            nums1[index] = value
+        }
+    }
+}
